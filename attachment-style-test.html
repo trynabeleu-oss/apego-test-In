@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test: What's Your Attachment Style? — Happy & Together</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f7f4f9;
+    min-height: 100vh;
+    padding: 1.5rem 1rem 3rem;
+    color: #1a1a2e;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; }
+
+  /* ── COVER ── */
+  .cover {
+    background: #1a0533;
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .cover-deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .cb { position: absolute; border-radius: 50%; }
+  .cb1 { width: 380px; height: 380px; background: #D4537E; top: -120px; right: -80px; opacity: 0.12; }
+  .cb2 { width: 260px; height: 260px; background: #7F77DD; bottom: -60px; left: -60px; opacity: 0.12; }
+  .cb3 { width: 180px; height: 180px; background: #5DCAA5; top: 40%; left: 10%; opacity: 0.12; }
+  .grain {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .cover-inner { position: relative; z-index: 2; padding: 3rem 2rem; }
+
+  .brand-wrap { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 2rem; }
+  .brand-logo {
+    width: 44px; height: 44px;
+    background: #D4537E;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-logo svg { width: 24px; height: 24px; }
+  .brand-text { text-align: left; }
+  .brand-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .brand-sub { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .cover-pill {
+    display: inline-block;
+    background: rgba(212,83,126,0.22);
+    border: 0.5px solid rgba(212,83,126,0.5);
+    color: #F4C0D1;
+    font-size: 10px; font-weight: 600;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  .cover-title {
+    font-size: 32px; font-weight: 700;
+    color: #fff; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .cover-title span { color: #ED93B1; }
+
+  .cover-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+
+  .cover-stats { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 2rem; }
+  .stat { text-align: center; }
+  .stat-n { font-size: 26px; font-weight: 600; color: #fff; }
+  .stat-l { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-div { width: 0.5px; background: rgba(255,255,255,0.12); align-self: stretch; margin: 4px 0; }
+
+  .btn-start {
+    background: #D4537E; color: #fff; border: none;
+    padding: 15px 44px; border-radius: 12px;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+  }
+  .btn-start:hover { background: #b83d68; transform: translateY(-1px); }
+  .cover-foot { font-size: 11px; color: rgba(255,255,255,0.22); margin-top: 1.5rem; }
+
+  /* ── TEST ── */
+  .test-body { padding-top: 1.5rem; }
+
+  .mini-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; }
+  .mini-logo {
+    width: 28px; height: 28px; background: #D4537E;
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  .mini-logo svg { width: 15px; height: 15px; }
+  .mini-name { font-size: 12px; font-weight: 600; color: #993556; }
+  .mini-sep { font-size: 12px; color: #bbb; }
+  .mini-sub { font-size: 12px; color: #999; }
+
+  .prog-wrap { margin-bottom: 1.5rem; }
+  .prog-track { height: 5px; background: #F4C0D1; border-radius: 4px; }
+  .prog-fill { height: 5px; border-radius: 4px; background: #D4537E; transition: width 0.4s ease; }
+  .prog-lbl { font-size: 11px; color: #aaa; margin-top: 6px; text-align: right; }
+
+  .q-card {
+    background: #fff;
+    border: 0.5px solid #e8e0f0;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .q-num {
+    font-size: 11px; font-weight: 700;
+    color: #993556; text-transform: uppercase;
+    letter-spacing: 0.07em; margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 16px; font-weight: 600;
+    color: #1a0533; line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px;
+    border: 0.5px solid #e0d8ec;
+    border-radius: 11px; margin-bottom: 8px;
+    cursor: pointer; transition: all 0.15s;
+    background: #fff;
+  }
+  .opt:hover { border-color: #D4537E; background: #fff5f8; }
+  .opt.sel { border-color: #D4537E; background: #fff0f5; }
+  .opt.sel .opt-l { background: #D4537E; color: #fff; }
+  .opt-l {
+    min-width: 29px; height: 29px; border-radius: 50%;
+    background: #f3eef8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: #888;
+    flex-shrink: 0; transition: all 0.15s;
+  }
+  .opt-t { font-size: 14px; color: #2a1a3e; line-height: 1.6; padding-top: 3px; }
+
+  .nav {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 1.5rem;
+  }
+  .btn-nav {
+    padding: 11px 24px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; border: 0.5px solid #d0c8dc;
+    background: transparent; color: #333;
+    transition: all 0.15s;
+  }
+  .btn-nav:hover { background: #f3eef8; }
+  .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-main { background: #D4537E; color: #fff; border-color: #D4537E; }
+  .btn-main:hover { background: #b83d68; border-color: #b83d68; }
+
+  /* ── RESULTS ── */
+  .res-hero {
+    background: #1a0533;
+    border-radius: 20px;
+    padding: 2.75rem 1.75rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .rh-deco { position: absolute; inset: 0; pointer-events: none; }
+  .rh-c1 { position: absolute; width: 300px; height: 300px; border-radius: 50%; top: -100px; right: -80px; opacity: 0.12; }
+  .rh-c2 { position: absolute; width: 200px; height: 200px; border-radius: 50%; bottom: -60px; left: -50px; opacity: 0.12; }
+  .rh-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; }
+  .res-hero-inner { position: relative; z-index: 2; }
+  .res-brand-lbl { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .res-icon-wrap {
+    width: 80px; height: 80px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.1rem; font-size: 36px;
+    border: 1.5px solid rgba(255,255,255,0.12);
+  }
+  .res-type-lbl { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .res-main-name {
+    font-size: 30px; font-weight: 700; color: #fff;
+    margin-bottom: 10px; line-height: 1.2;
+  }
+  .res-tagline { font-size: 14px; color: rgba(255,255,255,0.48); line-height: 1.7; font-weight: 300; }
+
+  .scores { margin: 1.5rem 0; }
+  .sc-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 13px; border-radius: 10px;
+    background: #f7f4f9; margin-bottom: 6px;
+  }
+  .sc-row.top { background: #fff0f5; border: 0.5px solid #F4C0D1; }
+  .sc-lbl { font-size: 13px; font-weight: 600; color: #1a0533; width: 170px; flex-shrink: 0; }
+  .sc-bar-bg { flex: 1; background: #e5dff0; border-radius: 4px; height: 6px; }
+  .sc-bar-fg { height: 6px; border-radius: 4px; background: #ED93B1; }
+  .sc-row.top .sc-bar-fg { background: #D4537E; }
+  .sc-n { font-size: 12px; font-weight: 600; color: #888; width: 22px; text-align: right; }
+
+  .r-card {
+    background: #fff; border: 0.5px solid #e8e0f0;
+    border-radius: 16px; padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .r-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .r-icon-box {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .r-name { font-size: 16px; font-weight: 700; color: #1a0533; }
+  .r-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 14px; margin-left: 50px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .r-tag-p { background: #fff0f5; color: #72243E; }
+  .r-tag-s { background: #f7f4f9; color: #666; }
+
+  .r-section { margin-bottom: 12px; }
+  .r-section-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #D4537E; margin-bottom: 5px;
+  }
+  .r-section p {
+    font-size: 14px; color: #4a3a5a; line-height: 1.75;
+  }
+  .r-div { height: 0.5px; background: #ede8f4; margin: 12px 0; }
+
+  .tie-box {
+    background: #fff0f5; border: 0.5px solid #F4C0D1;
+    border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+  }
+  .tie-box p { font-size: 14px; color: #72243E; line-height: 1.75; }
+  .tie-box strong { font-weight: 700; color: #4B1528; }
+
+  .reflection {
+    background: #1a0533; border-radius: 16px;
+    padding: 1.75rem; margin: 1.5rem 0;
+    position: relative; overflow: hidden;
+  }
+  .refl-grain { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px; pointer-events: none; }
+  .refl-inner { position: relative; z-index: 2; }
+  .refl-lbl { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 10px; }
+  .refl-text {
+    font-size: 15px; color: rgba(255,255,255,0.82);
+    line-height: 1.8; font-style: italic;
+  }
+  .refl-author { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 12px; }
+
+  .res-footer { text-align: center; padding: 1rem 0 2rem; }
+  .res-footer p { font-size: 13px; color: #888; margin-bottom: 1rem; }
+  .btn-restart {
+    padding: 12px 30px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; border: 1.5px solid #D4537E;
+    background: transparent; color: #D4537E;
+    transition: all 0.15s;
+  }
+  .btn-restart:hover { background: #fff0f5; }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- COVER -->
+  <div id="cover">
+    <div class="cover">
+      <div class="cover-deco">
+        <div class="cb cb1"></div>
+        <div class="cb cb2"></div>
+        <div class="cb cb3"></div>
+        <div class="grain"></div>
+      </div>
+      <div class="cover-inner">
+        <div class="brand-wrap">
+          <div class="brand-logo">
+            <svg viewBox="0 0 26 26" fill="none"><path d="M13 22s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z" fill="#fff"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">Happy &amp; Together</div>
+            <div class="brand-sub">School of Love</div>
+          </div>
+        </div>
+        <div class="cover-pill">Couples Test</div>
+        <div class="cover-title">Discover your<br><span>attachment style</span></div>
+        <div class="cover-desc">Your attachment style reveals how you react when love gets closer, pulls away, or becomes uncertain… understanding it gives you clarity about what you feel, do, and need in a relationship.</div>
+        <div class="cover-stats">
+          <div class="stat"><div class="stat-n">16</div><div class="stat-l">questions</div></div>
+          <div class="stat-div"></div>
+          <div class="stat"><div class="stat-n">4</div><div class="stat-l">styles</div></div>
+          <div class="stat-div"></div>
+          <div class="stat"><div class="stat-n">~6</div><div class="stat-l">minutes</div></div>
+        </div>
+        <button class="btn-start" onclick="startTest()">Start test</button>
+        <div class="cover-foot">Based on attachment theory · Bowlby &amp; Ainsworth</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEST -->
+  <div id="test" class="test-body hidden">
+    <div class="mini-brand">
+      <div class="mini-logo">
+        <svg viewBox="0 0 26 26" fill="none"><path d="M13 22s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z" fill="#fff"/></svg>
+      </div>
+      <span class="mini-name">Happy &amp; Together</span>
+      <span class="mini-sep">·</span>
+      <span class="mini-sub">School of Love</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+      <div class="prog-lbl" id="prog-lbl">Question 1 of 16</div>
+    </div>
+    <div id="q-container"></div>
+    <div class="nav">
+      <button class="btn-nav" id="btn-prev" onclick="prevQ()" disabled>Previous</button>
+      <button class="btn-nav btn-main" id="btn-next" onclick="nextQ()" disabled>Next</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="hidden"></div>
+
+</div>
+
+<script>
+// SE=Secure, AN=Anxious, EV=Avoidant, DE=Disorganized
+var QS = [
+  {
+    t: "Your partner hasn't replied to your messages in several hours. What goes through your mind?",
+    o: [
+      {l:'SE', t:"Nothing much. They're probably busy. They'll reply when they can."},
+      {l:'AN', t:"I start making up theories: Did something happen? Are they upset with me? Have I lost their interest?"},
+      {l:'EV', t:"Fine. I use the time to do my own thing. I don't like being glued to my phone."},
+      {l:'DE', t:"I get this weird mix: I want to send another message and at the same time I want to disappear too."}
+    ]
+  },
+  {
+    t: "Your partner wants to have a serious talk about the relationship. What's your initial reaction?",
+    o: [
+      {l:'SE', t:"Sure, let's talk. I'm interested in hearing what they're thinking."},
+      {l:'AN', t:"My stomach drops. What did I do wrong? Do they want to break up?"},
+      {l:'EV', t:"I get defensive. Serious conversations almost always end in drama."},
+      {l:'DE', t:"I freeze. I want to listen but something in me already wants to run."}
+    ]
+  },
+  {
+    t: "Your partner says they need a little space this week. How do you handle it?",
+    o: [
+      {l:'SE', t:"I get it. I need space sometimes too. It has nothing to do with me."},
+      {l:'AN', t:"It's really hard. I need to know why, whether things are okay between us, what it means exactly."},
+      {l:'EV', t:"With relief, honestly. A little distance does me good."},
+      {l:'DE', t:"I don't know whether to believe them. I feel like the space is the beginning of the end, but I don't say anything."}
+    ]
+  },
+  {
+    t: "You've been together two years. Your partner tells you they love you. How do you feel?",
+    o: [
+      {l:'SE', t:"Good, happy. I say it back without overthinking it."},
+      {l:'AN', t:"Happy, but then I start wondering if they really mean it or if it's just out of habit."},
+      {l:'EV', t:"A little uncomfortable. I'm not sure what to do with that. Maybe I say it back just to avoid being awkward."},
+      {l:'DE', t:"Something contradictory gets triggered: I want to believe it and at the same time it scares me that it's real."}
+    ]
+  },
+  {
+    t: "You had a big argument. Your partner leaves the room without saying a word. What do you do?",
+    o: [
+      {l:'SE', t:"I give them space for a bit and then go back to continue the conversation calmly."},
+      {l:'AN', t:"I follow them or text them right away. I can't stand leaving things like that."},
+      {l:'EV', t:"I stay where I am. When they cool down we'll talk, if there's anything to say."},
+      {l:'DE', t:"I freeze. I want to go but I feel like it'll make things worse. I don't know what to do with myself."}
+    ]
+  },
+  {
+    t: "Your partner is very affectionate and seeks a lot of closeness. How do you experience that?",
+    o: [
+      {l:'SE', t:"I like it. I receive the affection and give it back. I feel comfortable."},
+      {l:'AN', t:"I love it, but sometimes I interpret it as a test to see if I give back equally."},
+      {l:'EV', t:"It can wear me out. I need moments without so much contact."},
+      {l:'DE', t:"At first it fills me up, but then it starts to make me uncomfortable and I don't understand why."}
+    ]
+  },
+  {
+    t: "Which of these best describes how you enter a relationship?",
+    o: [
+      {l:'SE', t:"With confidence. I know what I want and I don't need everything to be perfect to commit."},
+      {l:'AN', t:"With a lot of excitement but also fear. I give myself quickly and I worry the other person won't do the same."},
+      {l:'EV', t:"With caution. It's hard for me to open up and I prefer going slow even if it means missing out."},
+      {l:'DE', t:"I start well but at some point I self-sabotage or get scared when things are going too well."}
+    ]
+  },
+  {
+    t: "Your partner is going through something hard and is emotionally withdrawn. What do you feel?",
+    o: [
+      {l:'SE', t:"I give them space and remind them I'm here when they need me. I don't take it personally."},
+      {l:'AN', t:"It makes me anxious. I feel like their distance has something to do with me even when they say it doesn't."},
+      {l:'EV', t:"Fine. When we both have our own world, the relationship works better."},
+      {l:'DE', t:"I want to help but I don't know how to approach them. I end up pulling away too because I don't know what to do."}
+    ]
+  },
+  {
+    t: "What happens when someone matters a lot to you and you know it?",
+    o: [
+      {l:'SE', t:"I feel good. It doesn't make me anxious. I care about them and that's it."},
+      {l:'AN', t:"I become more dependent on signs that the feeling is mutual. I need constant reassurance."},
+      {l:'EV', t:"It makes me nervous. If they matter too much, there's more to lose. I start creating distance."},
+      {l:'DE', t:"It destabilizes me. I'm afraid of losing that person and at the same time I feel like running away."}
+    ]
+  },
+  {
+    t: "Your ex broke up with you unexpectedly. How do you usually react?",
+    o: [
+      {l:'SE', t:"It hurts, of course. But I process it, understand it wasn't meant to be, and move on."},
+      {l:'AN', t:"I struggle to let go. I go over everything a thousand times looking for what I did wrong or if there's a way to get them back."},
+      {l:'EV', t:"I go on autopilot: I work more, I stay busy. I refuse to let anyone see me hurting."},
+      {l:'DE', t:"It's chaotic. Sometimes I want them back, sometimes I hate them, sometimes I feel nothing. All at once."}
+    ]
+  },
+  {
+    t: "Which of these could you say in a relationship?",
+    o: [
+      {l:'SE', t:"'If there's something you don't like, tell me and we'll talk about it. I have no problem with that.'"},
+      {l:'AN', t:"'Are you okay with me? Are you sure you're not upset? Because I feel like something's off.'"},
+      {l:'EV', t:"'I don't like talking about feelings in the moment. Give me time and we'll talk later.'"},
+      {l:'DE', t:"'I don't know what's going on with me. I love you but sometimes I just want to disappear for a while.'"}
+    ]
+  },
+  {
+    t: "Your partner suggests something new and emotionally intimate (emotionally, not physically). How do you respond?",
+    o: [
+      {l:'SE', t:"With openness. I like going deeper with someone I care about."},
+      {l:'AN', t:"Excited, but right away I think: what if I open up and then they leave?"},
+      {l:'EV', t:"A little uncomfortable. I prefer intimacy that happens naturally, not one that's planned."},
+      {l:'DE', t:"I want to do it but something holds me back. I don't know if it's fear, distrust, or what."}
+    ]
+  },
+  {
+    t: "How easy is it for you to ask your partner for help when something is worrying you?",
+    o: [
+      {l:'SE', t:"Pretty easy. That's what a relationship is for."},
+      {l:'AN', t:"I do it but with fear of seeming too needy or being too much."},
+      {l:'EV', t:"I prefer to handle it myself. I don't like depending on anyone, not even my partner."},
+      {l:'DE', t:"It's really hard. Sometimes I try and then regret having done it."}
+    ]
+  },
+  {
+    t: "When the relationship is going really well, what usually happens in your head?",
+    o: [
+      {l:'SE', t:"I enjoy it. It seems normal when things are on the right track."},
+      {l:'AN', t:"I'm okay but sometimes I wait for something to break. Can this really last?"},
+      {l:'EV', t:"Sometimes I feel like it's going too well and I start looking for flaws."},
+      {l:'DE', t:"I get nervous. Feeling good seems suspicious, like I don't deserve it."}
+    ]
+  },
+  {
+    t: "Your partner criticizes something you did, even with good intentions. What do you feel?",
+    o: [
+      {l:'SE', t:"I listen, consider whether they have a point, and respond without taking it too personally."},
+      {l:'AN', t:"It hurts more than it should. I interpret it as me not being enough."},
+      {l:'EV', t:"It bothers me to be called out. I'd rather no one interfere with how I do things."},
+      {l:'DE', t:"I shut down. I want to defend myself and also want to disappear. I don't know what expression to put on."}
+    ]
+  },
+  {
+    t: "If you had to describe how you feel in most of your relationships, which fits best?",
+    o: [
+      {l:'SE', t:"Generally comfortable. I know we're not perfect but there's trust."},
+      {l:'AN', t:"Pretty insecure. I always feel like I love more or that the other person might leave."},
+      {l:'EV', t:"Relatively fine, but I need my space and I don't always let myself be fully loved."},
+      {l:'DE', t:"Confused. There are good moments but also moments where everything falls apart inside."}
+    ]
+  }
+];
+
+var RES = {
+  SE: {
+    name: "Secure Attachment",
+    icon: "🌿",
+    color: "#3A6B4A",
+    bg: "#eaf4ee",
+    tagline: "You trust. You give yourself. And you know that if something breaks, you won't break with it.",
+    desc: "You have a stable emotional foundation. You don't need constant validation to know you're loved, and you don't run when things get serious. You can be close without losing your own space, and step back without it feeling like abandonment.",
+    enR: "In the relationship you're the type who speaks up when something bothers you, without waiting for the other person to guess. You can receive affection without suspicion and give space without interpreting it as rejection. That doesn't mean you don't have conflicts: it means you have the tools to navigate them.",
+    siente: "Generally calm. It's not that things don't hurt — it's that they don't destroy you. When something goes wrong, you try to understand it instead of catastrophizing.",
+    error: "Sometimes you take for granted that the other person has the same emotional regulation you do. What seems obvious to you ('let's just talk it out') can be a long and difficult process for someone else.",
+    trabaja: "Learning that not everyone arrived with the same emotional baggage as you. Patience with different emotional rhythms is the muscle most worth building."
+  },
+  AN: {
+    name: "Anxious Attachment",
+    icon: "🌊",
+    color: "#2B5F8E",
+    bg: "#e8f1f9",
+    tagline: "You love with intensity. The problem is that sometimes you love the fear of losing more than the person themselves.",
+    desc: "Your emotional alarm system is very active. When someone matters to you, it activates you: you need to know they're there, that they're staying, that they won't leave. That's not weakness. It's that you learned to connect in an environment where affection wasn't always predictable.",
+    enR: "You constantly look for signals: a message that takes too long, a different tone, an 'I'm tired today' that you interpret as 'I'm done with you.' You give yourself quickly and expect the same in return. When that doesn't happen, the anxiety arrives before the conversation.",
+    siente: "A lot of intensity. And an underlying question that never quite goes quiet: am I enough? Are they going to leave? Is what I feel real or am I fooling myself?",
+    error: "Making the other person your emotional regulator. When your wellbeing depends on your partner being available, calm, and affectionate at all times, that's too much weight for any relationship.",
+    trabaja: "Learning to soothe yourself before seeking that calm in someone else. Not to stop needing, but to stop making love a permanent source of anxiety."
+  },
+  EV: {
+    name: "Avoidant Attachment",
+    icon: "🏔️",
+    color: "#6B4A1E",
+    bg: "#f5ede0",
+    tagline: "It's not that you don't want to. It's that you learned that wanting too much left you in a vulnerable position.",
+    desc: "You're self-sufficient. You manage on your own and that gives you pride. But in relationships, that independence sometimes becomes a wall. Not because you don't feel things, but because feeling too much seems dangerous to you. Closeness, even though you want it, also makes you uncomfortable.",
+    enR: "When someone gets too close, something in you takes a step back. You don't always decide this consciously. You also tend to value the relationship more when there's distance, and you need more space than your partner is usually willing to give.",
+    siente: "Comfort in solitude and a hard-to-explain discomfort when someone wants a lot from you. Sometimes you feel like relationships are more of a burden than a relief.",
+    error: "Confusing independence with invulnerability. Telling yourself you don't need anyone when deep down you do, but showing that seems like too much.",
+    trabaja: "Distinguishing between healthy space and distance as a defense mechanism. And learning that letting yourself be loved doesn't mean losing control of who you are."
+  },
+  DE: {
+    name: "Disorganized Attachment",
+    icon: "🌀",
+    color: "#7B4A8A",
+    bg: "#f2eaf7",
+    tagline: "You want closeness and it also terrifies you. That's not a contradiction: it's what you learned to do to survive.",
+    desc: "You have both systems active at the same time: the one that wants connection and the one that perceives it as a threat. That creates contradictory patterns that even you don't always understand. You're not broken. It's that at some point in your story, the people who were supposed to give you safety were also a source of fear or pain.",
+    enR: "You can go from everything to nothing without fully understanding what triggered it. Your partner sometimes doesn't know what to expect from you because you don't know either. Arguments can escalate fast or shut you down completely. And even though you want a stable relationship, something in you sabotages it right when it starts to become one.",
+    siente: "A confusing and exhausting inner state. Like wanting to run from the very thing you're looking for. A lot of emotional intensity that doesn't always have a clear cause.",
+    error: "Interpreting stable love as something suspicious. If you're used to emotional chaos, calm can feel boring or fake. And that can lead you to create conflict where there isn't any.",
+    trabaja: "Understanding that calm is not the prelude to abandonment. The work here often requires professional support, because disorganized patterns have deep roots that are worth exploring with help."
+  }
+};
+
+var TNAMES = {SE:"Secure Attachment", AN:"Anxious Attachment", EV:"Avoidant Attachment", DE:"Disorganized Attachment"};
+var cur = 0, ans = new Array(16).fill(null);
+
+function startTest() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('test').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ() {
+  var q = QS[cur];
+  document.getElementById('prog').style.width = Math.round((cur / 16) * 100) + '%';
+  document.getElementById('prog-lbl').textContent = 'Question ' + (cur + 1) + ' of 16';
+  document.getElementById('btn-prev').disabled = cur === 0;
+  document.getElementById('btn-next').disabled = ans[cur] === null;
+  document.getElementById('btn-next').textContent = cur === 15 ? 'See my result' : 'Next';
+  var ltrs = ['A', 'B', 'C', 'D'];
+  var h = '<div class="q-card"><div class="q-num">Question ' + (cur + 1) + '</div><div class="q-text">' + q.t + '</div>';
+  q.o.forEach(function (o, i) {
+    h += '<div class="opt' + (ans[cur] === i ? ' sel' : '') + '" onclick="pick(' + i + ')"><div class="opt-l">' + ltrs[i] + '</div><div class="opt-t">' + o.t + '</div></div>';
+  });
+  h += '</div>';
+  document.getElementById('q-container').innerHTML = h;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function pick(i) { ans[cur] = i; renderQ(); }
+function prevQ() { if (cur > 0) { cur--; renderQ(); } }
+function nextQ() { if (ans[cur] === null) return; if (cur < 15) { cur++; renderQ(); } else showResult(); }
+
+function showResult() {
+  var sc = { SE: 0, AN: 0, EV: 0, DE: 0 };
+  QS.forEach(function (q, qi) { if (ans[qi] !== null) sc[q.o[ans[qi]].l]++; });
+  var sorted = ['SE', 'AN', 'EV', 'DE'].sort(function (a, b) { return sc[b] - sc[a]; });
+  var top = sorted[0], maxS = sc[top];
+  var tied = sorted.filter(function (l) { return sc[l] === maxS; });
+  var r = RES[top];
+
+  document.getElementById('test').classList.add('hidden');
+  var rs = document.getElementById('results');
+  rs.classList.remove('hidden');
+
+  var h = '<div class="res-hero">';
+  h += '<div class="rh-deco"><div class="rh-c1" style="background:' + r.color + '"></div><div class="rh-c2" style="background:' + r.color + '"></div><div class="rh-dots"></div></div>';
+  h += '<div class="res-hero-inner">';
+  h += '<div class="res-brand-lbl">Happy &amp; Together · School of Love</div>';
+  h += '<div class="res-icon-wrap" style="background:' + r.color + '28"><span>' + r.icon + '</span></div>';
+  h += '<div class="res-type-lbl">Your attachment style</div>';
+  h += '<div class="res-main-name" style="color:' + r.color + '">' + r.name + '</div>';
+  h += '<div class="res-tagline">' + r.tagline + '</div>';
+  h += '</div></div>';
+
+  // Scores
+  h += '<div class="scores">';
+  sorted.forEach(function (l) {
+    var pct = Math.round((sc[l] / 16) * 100);
+    h += '<div class="sc-row' + (l === top ? ' top' : '') + '"><div class="sc-lbl">' + TNAMES[l] + '</div><div class="sc-bar-bg"><div class="sc-bar-fg" style="width:' + pct + '%"></div></div><div class="sc-n">' + sc[l] + '</div></div>';
+  });
+  h += '</div>';
+
+  // Tie
+  if (tied.length > 1) {
+    h += '<div class="tie-box"><p>You have a tie between <strong>' + tied.map(function (l) { return TNAMES[l]; }).join(' and ') + '</strong>. That\'s not unusual: many people combine more than one attachment style depending on the context and the person they\'re with. Read both results and keep what resonates most.</p></div>';
+  }
+
+  // Primary card
+  h += '<div class="r-card">';
+  h += '<div class="r-head"><div class="r-icon-box" style="background:' + r.bg + '"><span>' + r.icon + '</span></div><div class="r-name">' + r.name + '</div></div>';
+  h += '<div class="r-tag r-tag-p">Your predominant attachment</div>';
+  h += '<div class="r-section"><div class="r-section-label">What it is</div><p>' + r.desc + '</p></div><div class="r-div">';
+  h += '</div><div class="r-section"><div class="r-section-label">How it shows up in your relationship</div><p>' + r.enR + '</p></div><div class="r-div">';
+  h += '</div><div class="r-section"><div class="r-section-label">What you usually feel</div><p>' + r.siente + '</p></div><div class="r-div">';
+  h += '</div><div class="r-section"><div class="r-section-label">The pattern you tend to repeat</div><p>' + r.error + '</p></div><div class="r-div">';
+  h += '</div><div class="r-section"><div class="r-section-label">What\'s worth working on</div><p>' + r.trabaja + '</p></div>';
+  h += '</div>';
+
+  // Secondary card
+  if (sorted.length > 1 && sc[sorted[1]] > 0 && sorted[1] !== top) {
+    var r2 = RES[sorted[1]];
+    h += '<div class="r-card">';
+    h += '<div class="r-head"><div class="r-icon-box" style="background:' + r2.bg + '"><span>' + r2.icon + '</span></div><div class="r-name">' + r2.name + '</div></div>';
+    h += '<div class="r-tag r-tag-s">Your secondary style</div>';
+    h += '<div class="r-section"><p>' + r2.desc + '</p></div><div class="r-div">';
+    h += '</div><div class="r-section"><div class="r-section-label">What\'s worth working on</div><p>' + r2.trabaja + '</p></div>';
+    h += '</div>';
+  }
+
+  // Reflection
+  h += '<div class="reflection"><div class="refl-grain"></div><div class="refl-inner">';
+  h += '<div class="refl-lbl">Take this with you</div>';
+  h += '<div class="refl-text">"Your attachment style reveals how you react when love gets closer, pulls away, or becomes uncertain… understanding it gives you clarity about what you feel, do, and need in a relationship."</div>';
+  h += '<div class="refl-author">— Happy &amp; Together · School of Love</div>';
+  h += '</div></div>';
+
+  h += '<div class="res-footer"><p>Share this test with your partner and compare your attachment styles</p><button class="btn-restart" onclick="restartAll()">Take the test again</button></div>';
+
+  rs.innerHTML = h;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartAll() {
+  cur = 0; ans = new Array(16).fill(null);
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('test').classList.add('hidden');
+  document.getElementById('cover').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
